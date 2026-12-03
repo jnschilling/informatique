@@ -1,0 +1,120 @@
+---
+title: "Scratch : le guide du Cap Sizun"
+---
+
+# Le guide du Cap Sizun 🗺️🐦
+
+En géographie, tu découvres le **Cap Sizun**. Aujourd'hui, tu vas en faire une **carte qui parle** ! Un goéland survole la carte avec les flèches du clavier, et chaque fois qu'il passe sur un lieu, il te dit ce que c'est.
+
+:::info Ce que tu vas apprendre
+- Faire bouger un lutin avec les **flèches du clavier**
+- Faire **réagir** un lutin quand un autre le touche
+- Compter avec une **variable**
+:::
+
+## Étape 1 — Les 6 points mystère 🔍 (10 min)
+
+Voici la carte du Cap Sizun. Elle est **muette** : il n'y a aucun nom, seulement **6 points rouges**.
+
+![Carte muette du Cap Sizun avec 6 points rouges](/img/cap-sizun/carte-cap-sizun.svg)
+
+Ces 6 points cachent ces 6 lieux, mais **dans le désordre** :
+
+- Audierne
+- la Pointe du Raz
+- la Baie des Trépassés
+- le phare de la Vieille
+- l'Île de Sein
+- la Pointe du Van
+
+Avec ta leçon de géographie, **retrouve quel lieu se cache derrière chaque point**. Note-le sur ta feuille.
+
+Puis, pour **chaque lieu**, écris **une phrase** avec tes mots. Exemple : _« Ici, c'est Audierne, un port de pêche. »_
+
+:::tip Une phrase courte
+Le goéland va la dire dans une bulle : une seule phrase, c'est parfait !
+:::
+
+## Étape 2 — Le décor : la carte 🗺️ (5 min)
+
+1. [Télécharge la carte muette](pathname:///img/cap-sizun/carte-cap-sizun.svg) (clic droit → **Enregistrer le lien sous…**).
+2. Ouvre **Scratch** et crée un nouveau projet.
+3. En bas à droite, survole **Choisir un arrière-plan** → **Importer** et choisis le fichier `carte-cap-sizun.svg`.
+
+La carte a exactement la taille de la scène Scratch : les 6 points tombent pile au bon endroit !
+
+## Étape 3 — Le goéland qui vole 🐦 (15 min)
+
+1. Supprime le chat (clic droit → **supprimer**).
+2. Choisis un oiseau dans la bibliothèque (ou dessine ton goéland) et renomme-le **Goéland**.
+3. Rends-le plus petit, puis programme-le :
+
+```text
+quand le drapeau vert est cliqué
+  mettre la taille à 40 % de la taille initiale
+  aller à x: -180  y: 0
+```
+
+4. Pour chaque flèche, un petit programme :
+
+```text
+quand la touche flèche haut est pressée     →  ajouter 10 à y
+quand la touche flèche bas est pressée      →  ajouter -10 à y
+quand la touche flèche droite est pressée   →  ajouter 10 à x
+quand la touche flèche gauche est pressée   →  ajouter -10 à x
+```
+
+✅ **Teste !** Clique sur le drapeau vert : ton goéland vole-t-il partout sur la carte ?
+
+## Étape 4 — Les lieux qui parlent 📍 (20 min)
+
+Chaque lieu est un **petit lutin** : une pastille, un drapeau ou une étoile.
+
+1. Ajoute un lutin pastille (par exemple **Button1** ou **Star** dans la bibliothèque), rends-le petit et pose-le sur le point rouge d'**Audierne**. Renomme-le **Audierne**.
+2. Donne-lui ce programme :
+
+```text
+quand le drapeau vert est cliqué
+  montrer
+  attendre jusqu'à ce que  touche le Goéland ?
+  dire « Ici, c'est Audierne, un port de pêche. » pendant 3 secondes
+  cacher
+```
+
+3. Clic droit sur la pastille → **dupliquer**. Déplace la copie sur un autre point rouge, renomme-la et **change la phrase**. Recommence pour chaque lieu !
+
+✅ **Teste !** Le goéland passe sur chaque lieu : la phrase s'affiche-t-elle, puis la pastille disparaît-elle ?
+
+:::tip Pourquoi « cacher » ?
+Une fois le lieu visité, la pastille disparaît : comme ça, tu vois tout de suite les lieux qu'il te reste à découvrir !
+:::
+
+## Défi ⭐ — Le compteur de lieux
+
+1. Dans **Variables**, crée une variable **lieux visités**.
+2. Dans le programme du **Goéland**, au début : `mettre lieux visités à 0`
+3. Dans **chaque pastille**, juste avant `cacher` : `ajouter 1 à lieux visités`
+4. À la fin du programme du Goéland :
+
+```text
+  attendre jusqu'à ce que  lieux visités = 6
+  dire « Bravo, tu connais le Cap Sizun ! » pendant 3 secondes
+```
+
+Si tu n'as pas 6 lieux, remplace le **6** par ton nombre de lieux !
+
+## Défi ⭐⭐ — Encore plus fort
+
+- Ajoute un **son** de vague ou de mouette quand le goéland arrive sur un lieu (catégorie **Son**).
+- Le goéland **change de costume** pendant qu'il vole pour battre des ailes.
+- Ajoute une **question** à la fin : `demander « Quel est ton lieu préféré du Cap Sizun ? » et attendre`.
+
+## Étape 5 — On s'échange les cartes 🔄 (10 min)
+
+Change de place avec ton voisin et visite **sa** carte du Cap Sizun. A-t-il trouvé une phrase que tu ne connaissais pas ?
+
+:::info Le savais-tu ?
+Ton goéland ne voit pas la carte : il « sait » seulement qu'il touche une pastille. C'est toi qui as tout programmé, et c'est ta leçon qui lui donne ses phrases !
+:::
+
+<small>Carte : © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), licence ODbL.</small>

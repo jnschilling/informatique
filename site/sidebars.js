@@ -21,6 +21,7 @@ const sidebars = {
         "activites/poilus-galerie",
         "activites/robots-parcours",
         "activites/mission-ordinateur",
+        "activites/cap-sizun-scratch",
         "activites/tp1-machine-temps",
         "activites/tp2-gazette-temps",
         "activites/tp3-podcast-histoire",
