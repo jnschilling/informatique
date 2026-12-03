@@ -30,6 +30,10 @@ Sur ta fiche, réponds avec tes mots :
 3. Où l'ordinateur **garde-t-il** tes fichiers quand tu l'éteins ?
 4. Trouve **une chose étonnante** dans l'histoire de l'ordinateur (date, taille, inventeur...) — tu la raconteras à la classe.
 
+:::tip Teste-toi ! 🎮
+As-tu bien retenu la vidéo de Maître Lucas ? Joue au [Kahoot « Le matériel informatique — les bases »](https://create.kahoot.it/share/le-materiel-informatique-les-bases/8cc0413a-3474-4626-8699-b5735abc8caf) : 16 questions, de la souris jusqu'aux nuages ☁️
+:::
+
 ## Étape 3 — On ouvre la bête ! 🔧
 
 En mai, on démontera un vrai vieil ordinateur en classe : carte mère, processeur, mémoire, disque dur. Grâce à ton enquête, tu sauras **nommer ce que tu verras** — et tu dessineras ton schéma annoté.

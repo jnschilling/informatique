@@ -10,7 +10,7 @@ deploy_remote: github
 operators:
   jnxmas:
     slug: -Users-jnxmas-dev-informatique
-model: claude-fable-5
+model: claude-opus-5-5
 project: informatique-ecole
 domain: education
 born: 2026-03-12
@@ -18,9 +18,9 @@ classes:
   - CM2: 11 élèves
   - CM1: effectif à confirmer
 current_tp: Poilus présentés le 10/11 (retour d'expérience 12/11) → TP1 « La Machine à Remonter le Temps » (décembre)
-last-session: 2026-11-20
-last-thread: inferred:587f5f8f-e01a-4dcb-9917-d29e3c251014
-threads: 587f5f8f-e01a-4dcb-9917-d29e3c251014
+last-session: 2026-12-03
+last-thread: 8061e359-6eff-4acd-b8d9-cb977790d1dc
+threads: 8061e359-6eff-4acd-b8d9-cb977790d1dc, 587f5f8f-e01a-4dcb-9917-d29e3c251014
 tracker:
   type: forgejo
   url: https://forge.lockilabs.com/jnxmas/informatique
