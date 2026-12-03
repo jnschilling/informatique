@@ -119,4 +119,30 @@ Change de place avec ton voisin et visite **sa** carte du Cap Sizun. A-t-il trou
 Ton goéland ne voit pas la carte : il « sait » seulement qu'il touche une pastille. C'est toi qui as tout programmé, et c'est ta leçon qui lui donne ses phrases !
 :::
 
-<small>Carte : © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), licence ODbL.</small>
+## La correction : le vol du goéland 🐦✈️
+
+Tu as fini ta carte ? Alors vérifie tes réponses ! Le goéland survole **pour de vrai** les 6 lieux du Cap Sizun, vus du ciel, puis te montre une photo de chacun.
+
+:::caution Attends d'avoir fini !
+Cette vidéo donne **toutes les réponses** de l'étape 1. Regarde-la seulement quand tes 6 points ont un nom.
+:::
+
+<video controls preload="none" poster="/img/cap-sizun/survol-affiche.jpg" style={{width: "100%", borderRadius: "12px"}}>
+  <source src="/video/cap-sizun-survol.mp4" type="video/mp4" />
+  Ton navigateur ne sait pas lire cette vidéo.
+</video>
+
+As-tu trouvé les 6 lieux ? Lequel était le plus difficile ?
+
+<small>
+Carte : © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), licence ODbL.
+Vue aérienne : IGN — BD ORTHO, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+Photos (Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)) :
+Audierne par [Gzen92](https://commons.wikimedia.org/wiki/File:Port_(Audierne)_(1).jpg),
+Pointe du Van par [Jeanne Menjoulet](https://commons.wikimedia.org/wiki/File:Pointe_du_Van,_Bretagne.jpg),
+Baie des Trépassés par [Moreau.henri](https://commons.wikimedia.org/wiki/File:950_Baie_des_Tr%C3%A9pass%C3%A9s.jpg),
+Pointe du Raz par [Jean-Pol Grandmont](https://commons.wikimedia.org/wiki/File:0_La_Pointe_du_Raz_%C3%A0_Plogoff_(1).JPG),
+phare de la Vieille par [Zairon](https://commons.wikimedia.org/wiki/File:Finist%C3%A8re_Pointe_du_Raz_Phare_de_la_Vieille_1.jpg),
+Île de Sein par [Gzen92](https://commons.wikimedia.org/wiki/File:Plage_(%C3%8Ele-de-Sein)_(1).jpg).
+La vidéo « Le vol du goéland » est publiée sous licence CC BY-SA 4.0.
+</small>
