@@ -1,5 +1,7 @@
 ---
 title: "Scratch : le guide du Cap Sizun"
+description: "Une carte muette du Cap Sizun, six points mystère et un goéland à programmer dans Scratch."
+image: /img/cap-sizun/og-cap-sizun.png
 ---
 
 # Le guide du Cap Sizun 🗺️🐦
@@ -14,9 +16,7 @@ En géographie, tu découvres le **Cap Sizun**. Aujourd'hui, tu vas en faire une
 
 ## Étape 1 — Les 6 points mystère 🔍 (10 min)
 
-Voici la carte du Cap Sizun. Elle est **muette** : il n'y a aucun nom, seulement **6 points rouges**.
-
-![Carte muette du Cap Sizun avec 6 points rouges](/img/cap-sizun/carte-cap-sizun.svg)
+Ta carte du Cap Sizun est **muette** : il n'y a aucun nom, seulement **6 points rouges**. Tu la découvriras dans Scratch à l'étape 2.
 
 Ces 6 points cachent ces 6 lieux, mais **dans le désordre** :
 

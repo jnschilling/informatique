@@ -17,11 +17,15 @@ Usage:
 
 import json
 import math
+import shutil
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
 
 SORTIE = "site/static/img/cap-sizun/carte-cap-sizun.svg"
+SORTIE_OG = "site/static/img/cap-sizun/og-cap-sizun.png"  # aperçu de partage, jamais affiché dans la page
+OG_LARGEUR, OG_HAUTEUR, OG_CENTRE_Y = 1200, 675, 177  # centre vertical du cap, en unités de la carte
 SORTIE_CORRIGE = "project/carte-cap-sizun-corrige.txt"  # hors du site : la réponse reste à l'enseignant
 
 # Cadre : Cap Sizun + Île de Sein, en 4:3 comme la scène Scratch
@@ -147,19 +151,33 @@ def generer(osm):
         f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{POINT}" stroke="#ffffff" stroke-width="2"/>'
         for x, y in (xy(lat, lon) for _, lat, lon, _ in lieux)
     )
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{LARGEUR}" height="{HAUTEUR}" viewBox="0 0 {LARGEUR} {HAUTEUR}">
-  <rect width="{LARGEUR}" height="{HAUTEUR}" fill="{MER}"/>
+    def dessiner(y0, h, px_l, px_h):
+        """La même carte, vue par une fenêtre (y0, h) ; le N et le crédit suivent la fenêtre."""
+        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{px_l}" height="{px_h}" viewBox="0 {y0} {LARGEUR} {h}">
+  <rect y="{y0}" width="{LARGEUR}" height="{h}" fill="{MER}"/>
   <g fill="{TERRE}" stroke="{COTE}" stroke-width="1" fill-rule="nonzero">
     {terre}
   </g>
   {points}
   <g font-family="Arial, sans-serif" fill="#1d3557">
-    <text x="452" y="30" font-size="16" font-weight="bold" text-anchor="middle">N</text>
-    <path d="M452,36 L446,54 L452,50 L458,54 Z"/>
-    <text x="474" y="354" font-size="8" text-anchor="end">© les contributeurs d'OpenStreetMap (ODbL)</text>
+    <text x="452" y="{y0 + 30}" font-size="16" font-weight="bold" text-anchor="middle">N</text>
+    <path d="M452,{y0 + 36} L446,{y0 + 54} L452,{y0 + 50} L458,{y0 + 54} Z"/>
+    <text x="474" y="{y0 + h - 6}" font-size="8" text-anchor="end">© les contributeurs d'OpenStreetMap (ODbL)</text>
   </g>
 </svg>
 """
+
+    svg = dessiner(0, HAUTEUR, LARGEUR, HAUTEUR)
+    # Aperçu de partage (OpenGraph) : 1200 x 675 comme celui du site, recadré sur le cap
+    h_og = LARGEUR * OG_HAUTEUR / OG_LARGEUR
+    y_og = max(0, min(HAUTEUR - h_og, OG_CENTRE_Y - h_og / 2))
+    svg_og = dessiner(round(y_og, 1), round(h_og, 1), OG_LARGEUR, OG_HAUTEUR)
+    rsvg = shutil.which("rsvg-convert")
+    if rsvg:
+        subprocess.run([rsvg, "-o", SORTIE_OG], input=svg_og.encode(), check=True)
+        print(f"  Créé : {SORTIE_OG}")
+    else:
+        print("  rsvg-convert absent : aperçu de partage non régénéré (brew install librsvg)")
     with open(SORTIE, "w", encoding="utf-8") as f:
         f.write(svg)
     with open(SORTIE_CORRIGE, "w", encoding="utf-8") as f:
