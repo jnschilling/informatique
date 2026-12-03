@@ -16,7 +16,9 @@ En géographie, tu découvres le **Cap Sizun**. Aujourd'hui, tu vas en faire une
 
 ## Étape 1 — Les 6 points mystère 🔍 (10 min)
 
-Ta carte du Cap Sizun est **muette** : il n'y a aucun nom, seulement **6 points rouges**. Tu la découvriras dans Scratch à l'étape 2.
+Voici la carte du Cap Sizun. Elle est **muette** : il n'y a aucun nom, seulement **6 points rouges**.
+
+![Carte muette du Cap Sizun avec 6 points rouges](/img/cap-sizun/carte-cap-sizun.svg)
 
 Ces 6 points cachent ces 6 lieux, mais **dans le désordre** :
 
