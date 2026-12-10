@@ -13,6 +13,7 @@ Tout au long de l'année, des quiz Kahoot permettent de réviser et de vérifier
 |------|-------|------|
 | 9 octobre 2025 | Scratch — les bases | [Jouer](https://create.kahoot.it/share/scratch-9-10-2025/aa2c2500-e3af-4720-915b-820e111c797f) |
 | 3 décembre 2026 | Le matériel informatique — les bases | [Jouer](https://create.kahoot.it/share/le-materiel-informatique-les-bases/8cc0413a-3474-4626-8699-b5735abc8caf) |
+| 10 décembre 2026 | Scratch — le guide du Cap Sizun | [Jouer](https://create.kahoot.it/share/scratch-capsizun/3168ba32-bc54-4819-b537-10427815c1e8) |
 
 :::tip Ajouter un quiz
 Cette liste s'enrichit au fil de l'année. Chaque nouveau Kahoot est ajouté ici après la séance !

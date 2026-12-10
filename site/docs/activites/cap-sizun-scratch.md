@@ -123,6 +123,10 @@ Change de place avec ton voisin et visite **sa** carte du Cap Sizun. A-t-il trou
 Ton goéland ne voit pas la carte : il « sait » seulement qu'il touche une pastille. C'est toi qui as tout programmé, et c'est ta leçon qui lui donne ses phrases !
 :::
 
+:::tip Teste-toi ! 🎮
+Tu connais bien tes briques ? Joue au [Kahoot « Scratch — le guide du Cap Sizun »](https://create.kahoot.it/share/scratch-capsizun/3168ba32-bc54-4819-b537-10427815c1e8) : 16 questions sur les lutins, les flèches, les pastilles et le compteur.
+:::
+
 ## La correction : le vol du goéland 🐦✈️
 
 Tu as fini ta carte ? Alors vérifie tes réponses ! Le goéland survole **pour de vrai** les 6 lieux du Cap Sizun, vus du ciel, puis te montre une photo de chacun.
