@@ -52,7 +52,10 @@ La carte a exactement la taille de la scène Scratch : les 6 points tombent pile
 ## Étape 3 — Le goéland qui vole 🐦 (15 min)
 
 1. Supprime le chat (clic droit → **supprimer**).
-2. Choisis un oiseau dans la bibliothèque (ou dessine ton goéland) et renomme-le **Goéland**.
+2. Ajoute **notre goéland** : [télécharge le lutin Goéland](pathname:///scratch/goeland.sprite3), puis dans Scratch survole **Choisir un sprite** (en bas à droite) → **Importer** et choisis le fichier `goeland.sprite3`.
+   Tu préfères ? Choisis un oiseau dans la bibliothèque, ou dessine ton propre goéland, et renomme-le **Goéland**.
+
+   ![Les deux costumes du goéland : ailes hautes et ailes basses](/img/scratch/goeland-ailes-hautes.svg) ![](/img/scratch/goeland-ailes-basses.svg)
 3. Rends-le plus petit, puis programme-le :
 
 ![Programme du goéland : quand le drapeau vert est cliqué, mettre la taille à 40 %, aller à x: -180 y: 0](/img/scratch/programme-goeland-depart.svg)
@@ -100,7 +103,7 @@ Si tu n'as pas 6 lieux, remplace le **6** par ton nombre de lieux !
 ## Défi ⭐⭐ — Encore plus fort
 
 - Ajoute un **son** de vague ou de mouette quand le goéland arrive sur un lieu (catégorie **Son**).
-- Le goéland **change de costume** pendant qu'il vole pour battre des ailes.
+- Le goéland **change de costume** pendant qu'il vole pour battre des ailes : notre goéland en a deux, **ailes hautes** et **ailes basses**. Essaie `costume suivant` dans une boucle `répéter indéfiniment`, avec `attendre 0.2 secondes` !
 - Ajoute une **question** à la fin : `demander « Quel est ton lieu préféré du Cap Sizun ? » et attendre`.
 
 ## Étape 5 — On s'échange les cartes 🔄 (10 min)
