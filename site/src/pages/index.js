@@ -8,6 +8,17 @@ import styles from "./index.module.css";
 // La vue Adulte est la locale « fr-adulte » ; la vue Enfant est la locale par défaut.
 const ADULT_LOCALE = "fr-adulte";
 
+// « À la une » : le cours du jour, en tête de l'accueil. Pour le cours suivant, change cet objet
+// et la page src/pages/a-la-une.md ; mettre A_LA_UNE à null retire l'encadré.
+const A_LA_UNE = {
+  date: "Jeudi 10 décembre",
+  emoji: "🗺️🐦",
+  titre: "Le guide du Cap Sizun",
+  enfant: "Aujourd'hui, la carte du Cap Sizun parle dans Scratch : six points mystère, un goéland à programmer, un making-of et un Kahoot !",
+  adulte: "Séance Scratch sur la géographie du Cap Sizun : carte muette, programmation par événements et capteurs, making-of, quiz et correction en vidéo.",
+  lien: "/a-la-une",
+};
+
 const KID_HOME = {
   subtitle: (tagline) => `2026-2027 : une année tournée vers l'Histoire ! ${tagline}`,
   buttons: [
@@ -145,6 +156,24 @@ function HomepageHeader() {
   );
 }
 
+function ALaUne() {
+  const { i18n } = useDocusaurusContext();
+  if (!A_LA_UNE) return null;
+  const adulte = i18n.currentLocale === ADULT_LOCALE;
+  return (
+    <section className={styles.aLaUne}>
+      <div className="container">
+        <Link to={A_LA_UNE.lien} className={styles.aLaUneCarte}>
+          <span className={styles.aLaUneEtiquette}>📣 À la une · {A_LA_UNE.date}</span>
+          <span className={styles.aLaUneTitre}>{A_LA_UNE.emoji} {A_LA_UNE.titre}</span>
+          <span className={styles.aLaUneTexte}>{adulte ? A_LA_UNE.adulte : A_LA_UNE.enfant}</span>
+          <span className={styles.aLaUneLien}>{adulte ? "Voir le déroulé de la séance" : "C'est parti !"} →</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 function FeatureCard({ emoji, title, description, link, linkText }) {
   return (
     <div className={clsx("col col--4")}>
@@ -169,6 +198,7 @@ export default function Home() {
       description="Programme informatique Cycle 3 — École Sainte-Anne"
     >
       <HomepageHeader />
+      <ALaUne />
       <main>
         <section className={styles.features}>
           <div className="container">
