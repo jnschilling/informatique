@@ -5,10 +5,5 @@
     .t { fill: #FFFFFF; }
     .v { fill: #575E75; }
   </style>
-  <path d="M0,20 c25,-22 71,-22 96,0 H296.4428125 a4,4 0 0 1 4,4 V64 a4,4 0 0 1 -4,4 H48 c-2,0 -3,1 -4,2 l-4,4 c-1,1 -2,2 -4,2 h-12 c-2,0 -3,-1 -4,-2 l-4,-4 c-1,-1 -2,-2 -4,-2 H4 a4,4 0 0 1 -4,-4 Z" fill="#FFBF00" stroke="#CC9900"/>
-  <text x="12.0" y="44.0" class="t">quand la touche</text>
-  <rect x="110.5" y="28.0" width="104.2" height="32" rx="16.0" fill="#E6AC00" stroke="#CC9900"/>
-  <text x="122.5" y="44.0" class="t">flèche haut</text>
-  <path d="M194.7,42.0 l4,4 l4,-4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="222.7" y="44.0" class="t">est pressée</text>
+  <g transform="translate(0,0.0)"><path d="M0,20 c25,-22 71,-22 96,0 H296.4428125 a4,4 0 0 1 4,4 V64 a4,4 0 0 1 -4,4 H48 c-2,0 -3,1 -4,2 l-4,4 c-1,1 -2,2 -4,2 h-12 c-2,0 -3,-1 -4,-2 l-4,-4 c-1,-1 -2,-2 -4,-2 H4 a4,4 0 0 1 -4,-4 Z" fill="#FFBF00" stroke="#CC9900"/><text x="12.0" y="44.0" class="t">quand la touche</text><rect x="110.5" y="28.0" width="104.2" height="32" rx="16.0" fill="#E6AC00" stroke="#CC9900"/><text x="122.5" y="44.0" class="t">flèche haut</text><path d="M194.7,42.0 l4,4 l4,-4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="222.7" y="44.0" class="t">est pressée</text></g>
 </svg>

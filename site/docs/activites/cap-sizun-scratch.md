@@ -55,20 +55,11 @@ La carte a exactement la taille de la scène Scratch : les 6 points tombent pile
 2. Choisis un oiseau dans la bibliothèque (ou dessine ton goéland) et renomme-le **Goéland**.
 3. Rends-le plus petit, puis programme-le :
 
-```text
-quand le drapeau vert est cliqué
-  mettre la taille à 40 % de la taille initiale
-  aller à x: -180  y: 0
-```
+![Programme du goéland : quand le drapeau vert est cliqué, mettre la taille à 40 %, aller à x: -180 y: 0](/img/scratch/programme-goeland-depart.svg)
 
 4. Pour chaque flèche, un petit programme :
 
-```text
-quand la touche flèche haut est pressée     →  ajouter 10 à y
-quand la touche flèche bas est pressée      →  ajouter -10 à y
-quand la touche flèche droite est pressée   →  ajouter 10 à x
-quand la touche flèche gauche est pressée   →  ajouter -10 à x
-```
+![Quatre programmes : flèche haut ajouter 10 à y, flèche bas ajouter -10 à y, flèche droite ajouter 10 à x, flèche gauche ajouter -10 à x](/img/scratch/programme-fleches.svg)
 
 ✅ **Teste !** Clique sur le drapeau vert : ton goéland vole-t-il partout sur la carte ?
 
@@ -79,13 +70,7 @@ Chaque lieu est un **petit lutin** : une pastille, un drapeau ou une étoile.
 1. Ajoute un lutin pastille (par exemple **Button1** ou **Star** dans la bibliothèque), rends-le petit et pose-le sur le point rouge d'**Audierne**. Renomme-le **Audierne**.
 2. Donne-lui ce programme :
 
-```text
-quand le drapeau vert est cliqué
-  montrer
-  attendre jusqu'à ce que  touche le Goéland ?
-  dire « Ici, c'est Audierne, un port de pêche. » pendant 3 secondes
-  cacher
-```
+![Programme de la pastille : quand le drapeau vert est cliqué, montrer, attendre jusqu'à ce que touche le Goéland, dire Ici c'est Audierne un port de pêche pendant 3 secondes, cacher](/img/scratch/programme-pastille.svg)
 
 3. Clic droit sur la pastille → **dupliquer**. Déplace la copie sur un autre point rouge, renomme-la et **change la phrase**. Recommence pour chaque lieu !
 
@@ -98,14 +83,17 @@ Une fois le lieu visité, la pastille disparaît : comme ça, tu vois tout de su
 ## Défi ⭐ — Le compteur de lieux
 
 1. Dans **Variables**, crée une variable **lieux visités**.
-2. Dans le programme du **Goéland**, au début : `mettre lieux visités à 0`
-3. Dans **chaque pastille**, juste avant `cacher` : `ajouter 1 à lieux visités`
+2. Dans le programme du **Goéland**, au début :
+
+   ![mettre lieux visités à 0](/img/scratch/mettre-variable.svg)
+
+3. Dans **chaque pastille**, juste avant **cacher** :
+
+   ![ajouter 1 à lieux visités](/img/scratch/ajouter-variable.svg)
+
 4. À la fin du programme du Goéland :
 
-```text
-  attendre jusqu'à ce que  lieux visités = 6
-  dire « Bravo, tu connais le Cap Sizun ! » pendant 3 secondes
-```
+![Fin du programme du goéland : attendre jusqu'à ce que lieux visités = 6, dire Bravo tu connais le Cap Sizun pendant 3 secondes](/img/scratch/programme-bravo.svg)
 
 Si tu n'as pas 6 lieux, remplace le **6** par ton nombre de lieux !
 

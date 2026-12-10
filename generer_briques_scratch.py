@@ -31,10 +31,12 @@ CATEGORIES = {
     "controle": ("#FFAB19", "#CF8B17", "#EC9C13"),
     "capteurs": ("#5CB1D6", "#2E8EB8", "#47A8D1"),
     "variables": ("#FF8C1A", "#DB6E00", "#FF8000"),
+    "operateurs": ("#59C059", "#389438", "#46B946"),
 }
 
 # Une brique : (nom de fichier, catégorie, chapeau ?, morceaux)
 # Morceaux : ("t", texte) · ("n", valeur dans un ovale blanc) · ("d", menu déroulant)
+#            ("r", catégorie, texte) valeur ronde colorée, comme une variable
 #            ("b", catégorie, [morceaux]) condition hexagonale · ("drapeau",)
 BRIQUES = [
     ("quand-drapeau", "evenements", True, [("t", "quand"), ("drapeau",), ("t", "est cliqué")]),
@@ -50,6 +52,38 @@ BRIQUES = [
     ("demander", "capteurs", False, [("t", "demander"), ("n", "Quel est ton lieu préféré ?"), ("t", "et attendre")]),
     ("mettre-variable", "variables", False, [("t", "mettre"), ("d", "lieux visités"), ("t", "à"), ("n", "0")]),
     ("ajouter-variable", "variables", False, [("t", "ajouter"), ("n", "1"), ("t", "à"), ("d", "lieux visités")]),
+]
+
+# Les programmes complets de la fiche « Le guide du Cap Sizun » : (nom de fichier, [piles])
+DRAPEAU = ("evenements", True, [("t", "quand"), ("drapeau",), ("t", "est cliqué")])
+
+
+def touche(fleche, axe, pas):
+    return [("evenements", True, [("t", "quand la touche"), ("d", fleche), ("t", "est pressée")]),
+            ("mouvement", False, [("t", "ajouter"), ("n", pas), ("t", f"à {axe}")])]
+
+
+PROGRAMMES = [
+    ("programme-goeland-depart", [[
+        DRAPEAU,
+        ("apparence", False, [("t", "mettre la taille à"), ("n", "40"), ("t", "% de la taille initiale")]),
+        ("mouvement", False, [("t", "aller à x:"), ("n", "-180"), ("t", "y:"), ("n", "0")]),
+    ]]),
+    ("programme-fleches", [
+        touche("flèche haut", "y", "10"), touche("flèche bas", "y", "-10"),
+        touche("flèche droite", "x", "10"), touche("flèche gauche", "x", "-10"),
+    ]),
+    ("programme-pastille", [[
+        DRAPEAU,
+        ("apparence", False, [("t", "montrer")]),
+        ("controle", False, [("t", "attendre jusqu'à ce que"), ("b", "capteurs", [("t", "touche le"), ("d", "Goéland"), ("t", "?")])]),
+        ("apparence", False, [("t", "dire"), ("n", "Ici, c'est Audierne, un port de pêche."), ("t", "pendant"), ("n", "3"), ("t", "secondes")]),
+        ("apparence", False, [("t", "cacher")]),
+    ]]),
+    ("programme-bravo", [[
+        ("controle", False, [("t", "attendre jusqu'à ce que"), ("b", "operateurs", [("r", "variables", "lieux visités"), ("t", "="), ("n", "6")])]),
+        ("apparence", False, [("t", "dire"), ("n", "Bravo, tu connais le Cap Sizun !"), ("t", "pendant"), ("n", "3"), ("t", "secondes")]),
+    ]]),
 ]
 
 H_BLOC, H_CHAMP, H_CHAMP_INTERNE, ESPACE, MARGE = 48, 32, 24, 8, 8
@@ -72,6 +106,8 @@ def mesurer(m, interne=False):
         return largeur_texte(m[1]) + 42
     if m[0] == "drapeau":
         return 24
+    if m[0] == "r":
+        return max(h, largeur_texte(m[2]) + 24)
     if m[0] == "b":
         return sum(mesurer(x, True) for x in m[2]) + ESPACE * (len(m[2]) - 1) + 2 * h / 2 + 4
     raise ValueError(m)
@@ -97,6 +133,10 @@ def dessiner_morceaux(morceaux, x, cy, couleurs, interne=False):
         elif m[0] == "drapeau":
             out.append(f'<g transform="translate({x:.1f},{cy - 12:.1f})"><path d="M5,3 v19" stroke="#45993D" stroke-width="2.5" stroke-linecap="round"/>'
                        f'<path d="M5,4 c4,-3 8,3 13,0 v10 c-5,3 -9,-3 -13,0 z" fill="#4CBF56" stroke="#45993D" stroke-width="1.5" stroke-linejoin="round"/></g>')
+        elif m[0] == "r":
+            c2 = CATEGORIES[m[1]]
+            out.append(f'<rect x="{x:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{c2[0]}" stroke="{c2[1]}"/>')
+            out.append(f'<text x="{x + w / 2:.1f}" y="{cy:.1f}" class="t" text-anchor="middle">{escape(m[2])}</text>')
         elif m[0] == "b":
             c2 = CATEGORIES[m[1]]
             hb = h
@@ -121,14 +161,32 @@ def chemin_bloc(w, chapeau):
     return haut + " " + bas
 
 
-def svg_brique(categorie, chapeau, morceaux, titre):
-    couleurs = CATEGORIES[categorie]
+def largeur_brique(chapeau, morceaux):
     contenu_l = sum(mesurer(m) for m in morceaux) + ESPACE * (len(morceaux) - 1)
-    w = max(96 + 8 if chapeau else 84, MARGE + contenu_l + MARGE + 8)
-    y0 = H_CHAPEAU if chapeau else 0
-    h_total = y0 + H_BLOC + 8
-    corps = dessiner_morceaux(morceaux, MARGE + 4, y0 + H_BLOC / 2, couleurs)
-    lw, lh = w + 2, h_total + 2
+    return max(96 + 8 if chapeau else 84, MARGE + contenu_l + MARGE + 8)
+
+
+def svg_planche(scripts, titre):
+    """Un ou plusieurs programmes, chacun une pile de briques (catégorie, chapeau ?, morceaux),
+    posés les uns sous les autres. Une brique seule est une planche d'un programme d'une brique."""
+    elements, y, l_max = [], 0, 0
+    for i, pile in enumerate(scripts):
+        if i:
+            y += 28  # espace entre deux programmes
+        couches = []
+        for cat, chapeau, morceaux in pile:
+            couleurs = CATEGORIES[cat]
+            w = largeur_brique(chapeau, morceaux)
+            y0 = H_CHAPEAU if chapeau else 0
+            corps = dessiner_morceaux(morceaux, MARGE + 4, y0 + H_BLOC / 2, couleurs)
+            couches.append(f'<g transform="translate(0,{y:.1f})"><path d="{chemin_bloc(w, chapeau)}" fill="{couleurs[0]}" stroke="{couleurs[1]}"/>'
+                           + "".join(corps) + "</g>")
+            y += y0 + H_BLOC
+            l_max = max(l_max, w)
+        elements += reversed(couches)  # la brique du haut se dessine en dernier : son tenon recouvre l'encoche
+    y += 8  # le tenon de la dernière brique
+    lw, lh = l_max + 2, y + 2
+    corps = "\n  ".join(elements)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{lw * ECHELLE:.0f}" height="{lh * ECHELLE:.0f}" viewBox="-1 -1 {lw:.1f} {lh:.1f}" role="img" aria-label="{escape(titre, {'"': '&quot;'})}">
   <title>{escape(titre)}</title>
   <style>
@@ -136,8 +194,7 @@ def svg_brique(categorie, chapeau, morceaux, titre):
     .t {{ fill: #FFFFFF; }}
     .v {{ fill: #575E75; }}
   </style>
-  <path d="{chemin_bloc(w, chapeau)}" fill="{couleurs[0]}" stroke="{couleurs[1]}"/>
-  {chr(10).join('  ' + c for c in corps).strip()}
+  {corps}
 </svg>
 """
 
@@ -149,6 +206,8 @@ def texte_brut(morceaux):
             parts.append(m[1])
         elif m[0] == "drapeau":
             parts.append("le drapeau vert")
+        elif m[0] == "r":
+            parts.append(m[2])
         elif m[0] == "b":
             parts.append(texte_brut(m[2]))
     return " ".join(parts)
@@ -158,10 +217,16 @@ def main():
     os.makedirs(DOSSIER, exist_ok=True)
     for nom, cat, chapeau, morceaux in BRIQUES:
         titre = f"Brique Scratch ({cat}) : {texte_brut(morceaux)}"
-        with open(os.path.join(DOSSIER, f"{nom}.svg"), "w", encoding="utf-8") as f:
-            f.write(svg_brique(cat, chapeau, morceaux, titre))
-        print(f"  {nom}.svg — {texte_brut(morceaux)}")
-    print(f"  {len(BRIQUES)} briques dans {DOSSIER}/")
+        ecrire(nom, svg_planche([[(cat, chapeau, morceaux)]], titre))
+    for nom, piles in PROGRAMMES:
+        titre = "Programme Scratch : " + " / ".join(", ".join(texte_brut(m) for _, _, m in pile) for pile in piles)
+        ecrire(nom, svg_planche(piles, titre))
+    print(f"  {len(BRIQUES)} briques et {len(PROGRAMMES)} programmes dans {DOSSIER}/")
+
+
+def ecrire(nom, svg):
+    with open(os.path.join(DOSSIER, f"{nom}.svg"), "w", encoding="utf-8") as f:
+        f.write(svg)
 
 
 if __name__ == "__main__":

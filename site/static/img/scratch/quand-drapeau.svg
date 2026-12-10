@@ -5,8 +5,5 @@
     .t { fill: #FFFFFF; }
     .v { fill: #575E75; }
   </style>
-  <path d="M0,20 c25,-22 71,-22 96,0 H149.0896875 a4,4 0 0 1 4,4 V64 a4,4 0 0 1 -4,4 H48 c-2,0 -3,1 -4,2 l-4,4 c-1,1 -2,2 -4,2 h-12 c-2,0 -3,-1 -4,-2 l-4,-4 c-1,-1 -2,-2 -4,-2 H4 a4,4 0 0 1 -4,-4 Z" fill="#FFBF00" stroke="#CC9900"/>
-  <text x="12.0" y="44.0" class="t">quand</text>
-  <g transform="translate(55.4,32.0)"><path d="M5,3 v19" stroke="#45993D" stroke-width="2.5" stroke-linecap="round"/><path d="M5,4 c4,-3 8,3 13,0 v10 c-5,3 -9,-3 -13,0 z" fill="#4CBF56" stroke="#45993D" stroke-width="1.5" stroke-linejoin="round"/></g>
-  <text x="87.4" y="44.0" class="t">est cliqué</text>
+  <g transform="translate(0,0.0)"><path d="M0,20 c25,-22 71,-22 96,0 H149.0896875 a4,4 0 0 1 4,4 V64 a4,4 0 0 1 -4,4 H48 c-2,0 -3,1 -4,2 l-4,4 c-1,1 -2,2 -4,2 h-12 c-2,0 -3,-1 -4,-2 l-4,-4 c-1,-1 -2,-2 -4,-2 H4 a4,4 0 0 1 -4,-4 Z" fill="#FFBF00" stroke="#CC9900"/><text x="12.0" y="44.0" class="t">quand</text><g transform="translate(55.4,32.0)"><path d="M5,3 v19" stroke="#45993D" stroke-width="2.5" stroke-linecap="round"/><path d="M5,4 c4,-3 8,3 13,0 v10 c-5,3 -9,-3 -13,0 z" fill="#4CBF56" stroke="#45993D" stroke-width="1.5" stroke-linejoin="round"/></g><text x="87.4" y="44.0" class="t">est cliqué</text></g>
 </svg>
