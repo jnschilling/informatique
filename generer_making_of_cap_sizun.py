@@ -372,7 +372,11 @@ def main():
         morceaux = []
         for i, (v, dur) in enumerate(zip(voix, durees), 1):
             m = os.path.join(DOSSIER, f"piste{i:02d}.wav")
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", v, "-af", f"adelay=300|300,apad=whole_dur={dur}",
+            # la prise nettoyée : fin coupée (la touche Entrée qui arrête l'enregistrement), crêtes saturées
+            # reconstruites, volume égalisé d'une scène à l'autre, puis calée dans sa scène
+            fin = max(0.5, duree_audio(v) - 0.3)
+            filtres = f"atrim=end={fin},adeclip,loudnorm=I=-18:TP=-2:LRA=9,aresample=48000,adelay=300|300,apad=whole_dur={dur}"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", v, "-af", filtres,
                             "-t", f"{dur}", "-ar", "48000", "-ac", "1", m], check=True)
             morceaux.append(m)
         liste = os.path.join(DOSSIER, "pistes.txt")
@@ -380,10 +384,11 @@ def main():
             f.writelines(f"file '{os.path.abspath(m)}'\n" for m in morceaux)
         piste = os.path.join(DOSSIER, "voix-complete.wav")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy", piste], check=True)
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(IPS), "-i", "-"]
-    if piste:
-        cmd += ["-i", piste, "-c:a", "aac", "-b:a", "96k", "-shortest"]
-    cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", "24", "-pix_fmt", "yuv420p", "-movflags", "+faststart", sortie]
+    # Deux temps : l'image seule d'abord (encoder l'image venue du tuyau ET la voix en une passe corrompait
+    # le fichier), puis la voix ajoutée sans réencoder l'image.
+    image_seule = os.path.join(DOSSIER, "image-seule.mp4")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(IPS), "-i", "-",
+           "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-pix_fmt", "yuv420p", "-movflags", "+faststart", image_seule]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     t_total = 0.0
     for n, (s, dur) in enumerate(zip(SCENES, durees), 1):
@@ -395,6 +400,14 @@ def main():
     enc.stdin.close()
     if enc.wait() != 0:
         sys.exit("ffmpeg a échoué")
+    if piste:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", image_seule, "-i", piste, "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", sortie], check=True)
+    else:
+        shutil.copyfile(image_seule, sortie)
+    erreurs = subprocess.run(["ffmpeg", "-v", "error", "-i", sortie, "-f", "null", "-"], capture_output=True, text=True).stderr
+    if erreurs.strip():
+        sys.exit(f"La vidéo produite ne se décode pas proprement :\n{erreurs[:500]}")
     print(f"  Créé : {sortie} ({os.path.getsize(sortie) / 1e6:.1f} Mo)")
     print(f"  Texte à lire : {DOSSIER}/texte-a-lire.md")
 

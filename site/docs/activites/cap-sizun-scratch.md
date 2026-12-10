@@ -51,6 +51,15 @@ La carte a exactement la taille de la scène Scratch : les 6 points tombent pile
 
 ## Étape 3 — Le goéland qui vole 🐦 (15 min)
 
+:::tip Regarde d'abord le making-of 🎬
+On t'explique tout le programme, brique par brique : regarde les briques s'emboîter et le goéland réagir sur la scène.
+
+<video controls preload="none" poster="/img/cap-sizun/making-of-affiche.jpg" style={{width: "100%", borderRadius: "12px"}}>
+  <source src="/video/cap-sizun-making-of.mp4" type="video/mp4" />
+  Ton navigateur ne sait pas lire cette vidéo.
+</video>
+:::
+
 1. Supprime le chat (clic droit → **supprimer**).
 2. Ajoute **notre goéland** : [télécharge le lutin Goéland](pathname:///scratch/goeland.sprite3), puis dans Scratch survole **Choisir un sprite** (en bas à droite) → **Importer** et choisis le fichier `goeland.sprite3`.
    Tu préfères ? Choisis un oiseau dans la bibliothèque, ou dessine ton propre goéland, et renomme-le **Goéland**.
