@@ -68,6 +68,7 @@ const sidebars = {
       items: [
         "ressources/programme-officiel",
         "ressources/outils",
+        "ressources/briques-scratch",
       ],
     },
   ],

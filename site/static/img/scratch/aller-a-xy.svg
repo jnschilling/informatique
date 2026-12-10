@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="293" height="87" viewBox="-1 -1 195.4 58.0" role="img" aria-label="Brique Scratch (mouvement) : aller à x: -180 y: 0">
+  <title>Brique Scratch (mouvement) : aller à x: -180 y: 0</title>
+  <style>
+    text { font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; dominant-baseline: central; }
+    .t { fill: #FFFFFF; }
+    .v { fill: #575E75; }
+  </style>
+  <path d="M0,4 a4,4 0 0 1 4,-4 H16 c2,0 3,1 4,2 l4,4 c1,1 2,2 4,2 h12 c2,0 3,-1 4,-2 l4,-4 c1,-1 2,-2 4,-2 H189.40875 a4,4 0 0 1 4,4 V44 a4,4 0 0 1 -4,4 H48 c-2,0 -3,1 -4,2 l-4,4 c-1,1 -2,2 -4,2 h-12 c-2,0 -3,-1 -4,-2 l-4,-4 c-1,-1 -2,-2 -4,-2 H4 a4,4 0 0 1 -4,-4 Z" fill="#4C97FF" stroke="#3373CC"/>
+  <text x="12.0" y="24.0" class="t">aller à x:</text>
+  <rect x="68.1" y="8.0" width="47.5" height="32" rx="16.0" fill="#FFFFFF" stroke="#3373CC"/>
+  <text x="91.8" y="24.0" class="v" text-anchor="middle">-180</text>
+  <text x="123.5" y="24.0" class="t">y:</text>
+  <rect x="141.4" y="8.0" width="40.0" height="32" rx="16.0" fill="#FFFFFF" stroke="#3373CC"/>
+  <text x="161.4" y="24.0" class="v" text-anchor="middle">0</text>
+</svg>

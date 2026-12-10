@@ -8,6 +8,10 @@ image: /img/cap-sizun/og-cap-sizun.png
 
 En géographie, tu découvres le **Cap Sizun**. Aujourd'hui, tu vas en faire une **carte qui parle** ! Un goéland survole la carte avec les flèches du clavier, et chaque fois qu'il passe sur un lieu, il te dit ce que c'est.
 
+:::tip Toutes les briques
+Tu cherches une brique ? Elles sont toutes expliquées sur la page [Les briques Scratch](/docs/ressources/briques-scratch).
+:::
+
 :::info Ce que tu vas apprendre
 - Faire bouger un lutin avec les **flèches du clavier**
 - Faire **réagir** un lutin quand un autre le touche

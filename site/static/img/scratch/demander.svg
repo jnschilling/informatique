@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="493" height="87" viewBox="-1 -1 328.4 58.0" role="img" aria-label="Brique Scratch (capteurs) : demander Quel est ton lieu préféré ? et attendre">
+  <title>Brique Scratch (capteurs) : demander Quel est ton lieu préféré ? et attendre</title>
+  <style>
+    text { font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; dominant-baseline: central; }
+    .t { fill: #FFFFFF; }
+    .v { fill: #575E75; }
+  </style>
+  <path d="M0,4 a4,4 0 0 1 4,-4 H16 c2,0 3,1 4,2 l4,4 c1,1 2,2 4,2 h12 c2,0 3,-1 4,-2 l4,-4 c1,-1 2,-2 4,-2 H322.370625 a4,4 0 0 1 4,4 V44 a4,4 0 0 1 -4,4 H48 c-2,0 -3,1 -4,2 l-4,4 c-1,1 -2,2 -4,2 h-12 c-2,0 -3,-1 -4,-2 l-4,-4 c-1,-1 -2,-2 -4,-2 H4 a4,4 0 0 1 -4,-4 Z" fill="#5CB1D6" stroke="#2E8EB8"/>
+  <text x="12.0" y="24.0" class="t">demander</text>
+  <rect x="77.3" y="8.0" width="168.3" height="32" rx="16.0" fill="#FFFFFF" stroke="#2E8EB8"/>
+  <text x="161.4" y="24.0" class="v" text-anchor="middle">Quel est ton lieu préféré ?</text>
+  <text x="253.6" y="24.0" class="t">et attendre</text>
+</svg>
