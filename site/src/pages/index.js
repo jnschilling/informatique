@@ -11,13 +11,13 @@ const ADULT_LOCALE = "fr-adulte";
 // « À la une » : le cours du jour, en tête de l'accueil. Pour le cours suivant, change cet objet
 // et la page src/pages/a-la-une.md ; mettre A_LA_UNE à null retire l'encadré.
 const A_LA_UNE = {
-  date: "Jeudi 10 décembre",
-  emoji: "🗺️🐦",
-  titre: "Le guide du Cap Sizun",
-  enfant: "Aujourd'hui, la carte du Cap Sizun parle dans Scratch : six points mystère, un goéland à programmer, un making-of et un Kahoot !",
-  adulte: "Séance Scratch sur la géographie du Cap Sizun : carte muette, programmation par événements et capteurs, making-of, quiz et correction en vidéo.",
+  date: "Jeudi 17 décembre",
+  emoji: "🎄🐦",
+  titre: "Le goéland, Scratch et les secrets du web",
+  enfant: "Ton goéland apprend à battre des ailes, et le Père Noël visite notre maison : adresse, porte, fenêtres, cadenas… Puis un Kahoot de Noël !",
+  adulte: "Séance de Noël : animation par costumes et boucle dans Scratch, puis lecture de « Notre site est une maison » (hébergement, référencement, cookies, HTTPS) et quiz.",
   lien: "/a-la-une",
-};
+}
 
 const KID_HOME = {
   subtitle: (tagline) => `2026-2027 : une année tournée vers l'Histoire ! ${tagline}`,

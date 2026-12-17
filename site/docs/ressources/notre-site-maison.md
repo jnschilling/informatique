@@ -63,6 +63,10 @@ Elles ne sont pas toutes comme la nôtre. Beaucoup ont une clé, un carnet, et d
 - **Qu'est-ce que je mets à la fenêtre ?** Ce que tu publies, tout le monde peut le voir, et pendant longtemps.
 - **Qui sonne à la porte ?** Sur internet, on ne voit pas le visage de celui qui sonne. Si quelqu'un dit « je suis le facteur, donne-moi ta clé », on n'ouvre pas, et on en parle à un adulte.
 
+:::tip Teste-toi ! 🎄
+Le Père Noël visite notre maison : sauras-tu l'aider ? Joue au [Kahoot « Le goéland, Scratch et les secrets du web »](https://create.kahoot.it/share/le-goeland-scratch-et-les-secrets-du-web/f7b699cb-23dd-44a2-8859-067d75ecf2c4).
+:::
+
 ## 🕵️ À toi de jouer : détective de maisons
 
 Avec un adulte, choisis un site que tu connais et mène l'enquête :
