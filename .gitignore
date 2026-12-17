@@ -23,6 +23,16 @@ site/.cache-loader/
 projet_TP2/
 TP_mairie/
 
+# Python (créé quand un générateur en importe un autre)
+__pycache__/
+
 # Editor
 .vscode/
 .idea/
+# vaettir-ready (repo-ready.sh, from the new-project checklist §1)
+.env
+PRIVATE_*
+.forseti/
+.forsethi/
+/locki
+docs/sovereignty/
